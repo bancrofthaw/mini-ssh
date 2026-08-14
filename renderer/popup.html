@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini SSH</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5/css/xterm.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; background: #1e1c1a; display: flex; flex-direction: column; }
+    #drag-bar {
+      height: 8px; min-height: 8px;
+      -webkit-app-region: drag;
+      background: transparent;
+    }
+    #terminal { flex: 1; min-height: 0; -webkit-app-region: no-drag; }
+    #terminal .xterm { height: 100%; padding: 4px; }
+    #terminal .xterm-viewport::-webkit-scrollbar { width: 8px; }
+    #terminal .xterm-viewport::-webkit-scrollbar-track { background: transparent; }
+    #terminal .xterm-viewport::-webkit-scrollbar-thumb { background: #3a3530; border-radius: 4px; min-height: 40px; }
+    #terminal .xterm-viewport::-webkit-scrollbar-thumb:hover { background: #5d5346; }
+  </style>
+</head>
+<body>
+  <div id="drag-bar"></div>
+  <div id="terminal"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5/lib/xterm.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10/lib/addon-fit.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

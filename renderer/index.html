@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; connect-src 'self'; img-src 'self' data:;">
+  <title>Mini SSH</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5/css/xterm.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-brand">
+        <span class="brand-mark">&#9670;</span>
+        <span class="brand-text">Mini SSH</span>
+      </div>
+      <button id="btn-new-session" class="btn-new" aria-label="新建会话">+ 新建</button>
+    </div>
+
+    <nav class="session-nav" id="session-list"></nav>
+
+    <div class="sidebar-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-text" id="status-text">就绪</span>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main id="main">
+    <div id="empty-state" class="empty">
+      <div class="empty-icon">&#9670;</div>
+      <h2>Mini SSH</h2>
+      <p>点击左侧 <strong>+ 新建</strong> 创建 SSH 会话<br>选择一个会话开始连接</p>
+    </div>
+    <div id="terminals"></div>
+  </main>
+</div>
+
+<!-- Session Dialog -->
+<dialog id="session-dialog">
+  <form method="dialog">
+    <div class="dlg-header">
+      <h3 id="dlg-title">新建会话</h3>
+      <button type="button" class="dlg-close" id="btn-dlg-close" aria-label="关闭">&times;</button>
+    </div>
+    <div class="dlg-body">
+      <label class="field">
+        <span>会话名称</span>
+        <input type="text" id="f-name" placeholder="生产服务器" autocomplete="off" required>
+      </label>
+      <div class="field-row">
+        <label class="field" style="flex:3">
+          <span>主机地址</span>
+          <input type="text" id="f-host" placeholder="192.168.1.1 或 server.example.com" autocomplete="off" required>
+        </label>
+        <label class="field" style="flex:1">
+          <span>端口</span>
+          <input type="number" id="f-port" value="22" min="1" max="65535">
+        </label>
+      </div>
+      <label class="field">
+        <span>用户名</span>
+        <input type="text" id="f-user" placeholder="root" autocomplete="off">
+      </label>
+
+      <div class="field">
+        <span>认证方式</span>
+        <div class="auth-switch" role="tablist">
+          <button type="button" class="auth-tab active" role="tab" data-auth="password">密码</button>
+          <button type="button" class="auth-tab" role="tab" data-auth="key">密钥</button>
+        </div>
+      </div>
+
+      <div id="auth-password">
+        <label class="field">
+          <span>密码</span>
+          <input type="password" id="f-password" placeholder="输入密码" autocomplete="off">
+        </label>
+      </div>
+      <div id="auth-key" hidden>
+        <label class="field">
+          <span>私钥文件</span>
+          <div class="key-file-row">
+            <input type="text" id="f-key-path" placeholder="选择或粘贴私钥..." readonly>
+            <button type="button" class="btn-file" id="btn-browse-key">浏览</button>
+          </div>
+        </label>
+        <label class="field">
+          <span>私钥内容</span>
+          <textarea id="f-key-text" placeholder="或直接粘贴私钥内容..." rows="4"></textarea>
+        </label>
+        <label class="field">
+          <span>密钥密码</span>
+          <input type="password" id="f-passphrase" placeholder="如未设置可留空" autocomplete="off">
+        </label>
+      </div>
+    </div>
+    <div class="dlg-footer">
+      <button type="button" class="btn-cancel" id="btn-dlg-cancel">取消</button>
+      <button type="submit" class="btn-save" id="btn-dlg-save">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Toast -->
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5/lib/xterm.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@xterm/addon-fit@0.10/lib/addon-fit.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@xterm/addon-web-links@0.11/lib/addon-web-links.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
